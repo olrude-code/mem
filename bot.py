@@ -291,9 +291,10 @@ def show_result(user_id):
     markup = types.InlineKeyboardMarkup(row_width=1)
     markup.add(types.InlineKeyboardButton(text="📸 Подписаться в Instagram", url="https://instagram.com/aleh_rudzin"))
     markup.add(types.InlineKeyboardButton(text="🔁 Пройти заново", callback_data="restart"))
+    
     bot.send_message(
         user_id,
-        "Еу, если понравилось, то подпишись на меня) Тебе не сложно, а мне приятно)\n\n👉 @aleh_rudzin",
+        "Еу, если понравилось, то подпишись на меня) Тебе не сложно, а мне приятно)",
         reply_markup=markup
     )
 
