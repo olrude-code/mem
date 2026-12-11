@@ -3,201 +3,284 @@ from telebot import types
 
 bot = telebot.TeleBot('9177796985:AAHiFYUekjNmXkfm56bfNEVm_6jRxhwxfCs')
 
-# ================= ВОПРОСЫ =================
-questions = [
+# ==========================================
+# 1. ГРУППЫ МЕМОВ (5 УРОВНЕЙ)
+# ==========================================
+meme_groups = {
+    "calm": {
+        "memes": [
+            {"image": "images/surfer.jpg", "caption": "🏄 **Пиббл**! Ты невозмутим в хаосе."},
+            {"image": "images/cheremsha.jpg", "caption": "🦁 **Черемша**! Тихо, не спеша."},
+            {"image": "images/zaika.jpg", "caption": "🌟 **Очень необычно, зайка**."},
+            {"image": "images/nishevost.jpg", "caption": "🎭 **Нишевость**."},
+            {"image": "images/fruits.jpg", "caption": "🍓 **ИИ-сериалы про фрукты**!"},
+        ]
+    },
+    "cozy": {
+        "memes": [
+            {"image": "images/samonadutie.jpg", "caption": "🧥 **Самонадутие**."},
+            {"image": "images/toxys.jpg", "caption": "📱 **«Возьми телефон, детка»**!"},
+            {"image": "images/sobachka.jpg", "caption": "🐶 **«Вот такие дела, собачка»**."},
+            {"image": "images/aerogrill.jpg", "caption": "🍳 **Аэрогрильный образ жизни**!"},
+            {"image": "images/punch.jpg", "caption": "🧸 **Обезьянка Панч**!"},
+        ]
+    },
+    "ironic": {
+        "memes": [
+            {"image": "images/musya.jpg", "caption": "🐯 **«Муся, это ты?»**"},
+            {"image": "images/higgsfield.jpg", "caption": "🎬 **Higgsfield-тренды**!"},
+            {"image": "images/mognu.jpg", "caption": "💪 **«Я тебя могну»**!"},
+            {"image": "images/mbappe.jpg", "caption": "👑 **Мбаппе-диктатор**!"},
+            {"image": "images/puhososy.jpg", "caption": "🤖 **Пухососы**!"},
+        ]
+    },
+    "drive": {
+        "memes": [
+            {"image": "images/danil.jpg", "caption": "📢 **Данил Колбасенко**!"},
+            {"image": "images/spiderkolobok.jpg", "caption": "🕷️ **Человек-паук vs Колобок**!"},
+            {"image": "images/everest.jpg", "caption": "🏔️ **Гора Эверест на фоне меня**!"},
+            {"image": "images/haaland.jpg", "caption": "😨 **Эрлинг Холанд пугается**!"},
+            {"image": "images/ermesovka.jpg", "caption": "👜 **Гермесовка**!"},
+        ]
+    },
+    "chaos": {
+        "memes": [
+            {"image": "images/ganvest.jpg", "caption": "🗣️ **Фа ватафа пепе шнейне**!"},
+            {"image": "images/knight.jpg", "caption": "⚔️ **Котенок-рыцарь**!"},
+            {"image": "images/penguin.jpg", "caption": "🐧 **Пингвин-нигилист**!"},
+            {"image": "images/zazerkalie.jpg", "caption": "🪞 **Зазеркалье**!"},
+            {"image": "images/sixseven.jpg", "caption": "6️⃣7️⃣ **«Сикс-севен»**!"},
+        ]
+    }
+}
+
+# ==========================================
+# 2. ВОПРОСЫ НА УРОВЕНЬ (1-2)
+# ==========================================
+level_questions = [
     {
-        "text": "Как ты реагируешь, когда всё идёт не по плану?",
+        "text": "Как бы вы описали свой год?",
         "options": [
-            {"text": "Улыбаюсь и ловлю волну", "score": 11},
-            {"text": "Ухожу в абсурд и свои мысли", "score": 12},
-            {"text": "Стойко терплю и иду дальше", "score": 23},
-            {"text": "Кричу что-то бессмысленное", "score": 0},
+            {"text": "Спокойно", "group": "calm"},
+            {"text": "Уютно", "group": "cozy"},
+            {"text": "Странно", "group": "ironic"},
+            {"text": "Насыщенно", "group": "drive"},
+            {"text": "Пипец", "group": "chaos"},
         ]
     },
     {
-        "text": "Как ты знакомишься с новыми людьми?",
+        "text": "Что ты ждешь от следующего года?",
         "options": [
-            {"text": "Громко: «Данил Колбасенко!»", "score": 2},
-            {"text": "С иронией: «Муся, это ты?»", "score": 9},
-            {"text": "Уверенно: «Я тебя могну»", "score": 19},
-            {"text": "Молча иду своей дорогой", "score": 1},
+            {"text": "Спокойствия", "group": "calm"},
+            {"text": "Тепла", "group": "cozy"},
+            {"text": "Веселья", "group": "ironic"},
+            {"text": "Энергии", "group": "drive"},
+            {"text": "Чудес", "group": "chaos"},
         ]
-    },
-    {
-        "text": "Что для тебя главное в интернете?",
-        "options": [
-            {"text": "Трогательные истории", "score": 7},
-            {"text": "Позитив и эстетика", "score": 11},
-            {"text": "Абсурд и ностальгия", "score": 12},
-            {"text": "Странные теории и загадки", "score": 20},
-        ]
-    },
-    {
-        "text": "Твой девиз по жизни?",
-        "options": [
-            {"text": "Главное — не оставаться одному", "score": 7},
-            {"text": "Just the Way You Are", "score": 11},
-            {"text": "Тихо, не спеша, без суеты", "score": 12},
-            {"text": "Я на вершине, Эверест — ничто", "score": 13},
-        ]
-    },
-    {
-        "text": "Как ты ведёшь себя в компании?",
-        "options": [
-            {"text": "Я звезда и душа компании", "score": 2},
-            {"text": "Подшучиваю над всеми с иронией", "score": 9},
-            {"text": "Уверенно заявляю о себе", "score": 19},
-            {"text": "Стою в сторонке и наблюдаю", "score": 1},
-        ]
-    },
-    {
-        "text": "Что тебя мотивирует?",
-        "options": [
-            {"text": "Поддержка близких", "score": 7},
-            {"text": "Мелочи вроде кофе и круассана", "score": 11},
-            {"text": "Странные теории и абсурд", "score": 12},
-            {"text": "Желание всё преодолеть", "score": 23},
-        ]
-    },
-    {
-        "text": "Как ты относишься к трендам?",
-        "options": [
-            {"text": "Кричу «сикс-севен» без повода", "score": 25},
-            {"text": "Превращаю всё в мем", "score": 9},
-            {"text": "Я сам тренд", "score": 19},
-            {"text": "Мне всё равно, у меня своя гора", "score": 1},
-        ]
-    },
-    {
-        "text": "Твой идеальный вечер?",
-        "options": [
-            {"text": "Обниматься с плюшевым орангутаном", "score": 7},
-            {"text": "Серфить под Just the Way You Are", "score": 11},
-            {"text": "Смотреть советскую кинохронику про Черемшу", "score": 12},
-            {"text": "Стоять под дождём с мечом", "score": 23},
-        ]
-    },
-    {
-        "text": "Как ты относишься к футболу?",
-        "options": [
-            {"text": "Боюсь Холанда", "score": 14},
-            {"text": "Считаю Мбаппе диктатором", "score": 15},
-            {"text": "Мне важнее Человек-паук vs Колобок", "score": 16},
-            {"text": "Футбол — это про эмоции, как у Пиббла", "score": 11},
-        ]
-    },
-    {
-        "text": "Какой жанр контента тебе ближе?",
-        "options": [
-            {"text": "ИИ-сериалы про фрукты", "score": 10},
-            {"text": "Ретро-игры и Зазеркалье", "score": 20},
-            {"text": "Странные научные факты", "score": 22},
-            {"text": "Мемы с пухососами", "score": 26},
-        ]
-    },
-    {
-        "text": "Что ты думаешь о нейросетях?",
-        "options": [
-            {"text": "Higgsfield-тренды — топ", "score": 22},
-            {"text": "Обожаю ИИ-фрукты", "score": 10},
-            {"text": "ИИ уже рисует мне кружочки", "score": 3},
-            {"text": "Главное — мемы, а не технологии", "score": 9},
-        ]
-    },
-    {
-        "text": "Как ты закончишь этот день?",
-        "options": [
-            {"text": "«Вот такие дела, собачка»", "score": 18},
-            {"text": "«Очень необычно, зайка»", "score": 17},
-            {"text": "«Возьми телефон, детка»", "score": 6},
-            {"text": "«А кто Эрмесовку-то взял штурмом?»", "score": 27},
-        ]
-    },
+    }
 ]
 
-# ================= РЕЗУЛЬТАТЫ =================
-meme_results = {
-    0:  {"image": "images/ganvest.jpg",        "caption": "🗣️ **Фа ватафа пепе шнейне**! Ты — человек-абсурд."},
-    1:  {"image": "images/penguin.jpg",        "caption": "🐧 **Пингвин-нигилист**. Ты — одиночка, идущий к своей горе."},
-    2:  {"image": "images/danil.jpg",          "caption": "📢 **Данил Колбасенко**! Твоя непосредственность заражает всех."},
-    3:  {"image": "images/samonadutie.jpg",    "caption": "🧥 **Самонадутие**. Ты — загадочная личность."},
-    5:  {"image": "images/nishevost.jpg",      "caption": "🎭 **Нишевость**. Ты — загадочная нишевая личность."},
-    6:  {"image": "images/toxys.jpg",          "caption": "📱 **«Возьми телефон, детка»**! Ты душевный и обаятельный."},
-    7:  {"image": "images/punch.jpg",          "caption": "🧸 **Обезьянка Панч**! Ты добрый и стойкий."},
-    9:  {"image": "images/musya.jpg",          "caption": "🐯 **«Муся, это ты?»** — ироничный наблюдатель."},
-    10: {"image": "images/fruits.jpg",         "caption": "🍓 **ИИ-сериалы про фрукты**! Ты любишь драмы."},
-    11: {"image": "images/surfer.jpg",         "caption": "🏄 **Пиббл**! Ты невозмутим в хаосе."},
-    12: {"image": "images/cheremsha.jpg",      "caption": "🦁 **Черемша**! Тихо, не спеша, без суеты."},
-    13: {"image": "images/everest.jpg",        "caption": "🏔️ **Гора Эверест на фоне меня**!"},
-    14: {"image": "images/haaland.jpg",        "caption": "😨 **Эрлинг Холанд пугается**!"},
-    15: {"image": "images/mbappe.jpg",         "caption": "👑 **Мбаппе-диктатор**!"},
-    16: {"image": "images/spiderkolobok.jpg",  "caption": "🕷️ **Человек-паук vs Колобок**!"},
-    17: {"image": "images/zaika.jpg",          "caption": "🌟 **Очень необычно, зайка**."},
-    18: {"image": "images/sobachka.jpg",       "caption": "🐶 **«Вот такие дела, собачка»**."},
-    19: {"image": "images/mognu.jpg",          "caption": "💪 **«Я тебя могну»**!"},
-    20: {"image": "images/zazerkalie.jpg",     "caption": "🪞 **Зазеркалье**!"},
-    22: {"image": "images/higgsfield.jpg",     "caption": "🎬 **Higgsfield-тренды**!"},
-    23: {"image": "images/knight.jpg",         "caption": "⚔️ **Котенок-рыцарь**!"},
-    24: {"image": "images/aerogrill.jpg",      "caption": "🍳 **Аэрогрильный образ жизни**!"},
-    25: {"image": "images/sixseven.jpg",       "caption": "6️⃣7️⃣ **«Сикс-севен»**!"},
-    26: {"image": "images/puhososy.jpg",       "caption": "🤖 **Пухососы**!"},
-    27: {"image": "images/ermesovka.jpg",      "caption": "👜 **Гермесовка**!"},
-}
+# ==========================================
+# 3. ВОПРОСЫ НА МЕМ (3-12)
+# ==========================================
+detail_questions = [
+    {
+        "text": "Что бы ты выбрал на завтрак?",
+        "options": [
+            {"text": "Всего да побольше, чтобы зарядиться энергией", "meme_index": 0},
+            {"text": "Овсянка", "meme_index": 1},
+            {"text": "Я не завтракаю", "meme_index": 2},
+            {"text": "Что найду в холодильнике", "meme_index": 3},
+            {"text": "Мое утро начинается с кофе", "meme_index": 4},
+        ]
+    },
+    {
+        "text": "Твой любимый жанр кино?",
+        "options": [
+            {"text": "Ужасы", "meme_index": 0},
+            {"text": "Мелодрамы", "meme_index": 1},
+            {"text": "Комедии", "meme_index": 2},
+            {"text": "Боевики", "meme_index": 3},
+            {"text": "Авторское", "meme_index": 4},
+        ]
+    },
+    {
+        "text": "Что ты делаешь, когда тебе грустно?",
+        "options": [
+            {"text": "Ем", "meme_index": 0},
+            {"text": "Шучу", "meme_index": 1},
+            {"text": "Иду в зал", "meme_index": 2},
+            {"text": "Слушаю громкую музыку", "meme_index": 3},
+            {"text": "Общаюсь с кем-нибудь", "meme_index": 4},
+        ]
+    },
+    {
+        "text": "Как ты относишься к незнакомцам?",
+        "options": [
+            {"text": "Дружелюбно", "meme_index": 0},
+            {"text": "Настороженно", "meme_index": 1},
+            {"text": "С иронией", "meme_index": 2},
+            {"text": "С интересом", "meme_index": 3},
+            {"text": "Мне всё равно", "meme_index": 4},
+        ]
+    },
+    {
+        "text": "Твой стиль в одежде?",
+        "options": [
+            {"text": "Удобный", "meme_index": 0},
+            {"text": "Уютный", "meme_index": 1},
+            {"text": "Стильный", "meme_index": 2},
+            {"text": "Спортивный", "meme_index": 3},
+            {"text": "Деловой", "meme_index": 4},
+        ]
+    },
+    {
+        "text": "Что для тебя лучший отдых?",
+        "options": [
+            {"text": "Тишина", "meme_index": 0},
+            {"text": "Пижамная вечеринка", "meme_index": 1},
+            {"text": "Тусовка", "meme_index": 2},
+            {"text": "Спорт", "meme_index": 3},
+            {"text": "Путешествие", "meme_index": 4},
+        ]
+    },
+    {
+        "text": "Как ты принимаешь решения?",
+        "options": [
+            {"text": "Долго думаю и все взвешиваю", "meme_index": 0},
+            {"text": "Первое что приходит в голову", "meme_index": 1},
+            {"text": "Советуюсь с другими", "meme_index": 2},
+            {"text": "Каждый раз по-разному", "meme_index": 3},
+            {"text": "Делаю расклад таро", "meme_index": 4},
+        ]
+    },
+    {
+        "text": "Что ты делаешь в очереди?",
+        "options": [
+            {"text": "Жду молча", "meme_index": 0},
+            {"text": "Мечтаю", "meme_index": 1},
+            {"text": "Зависаю в интернете", "meme_index": 2},
+            {"text": "Рассматриваю людей", "meme_index": 3},
+            {"text": "Бешусь", "meme_index": 4},
+        ]
+    },
+    {
+        "text": "Твой любимый звук?",
+        "options": [
+            {"text": "Звук денег", "meme_index": 0},
+            {"text": "Звук открывающейся бутылочки", "meme_index": 1},
+            {"text": "Смех близкого человека", "meme_index": 2},
+            {"text": "Тишина", "meme_index": 3},
+            {"text": "Любимая музыка", "meme_index": 4},
+        ]
+    },
+    {
+        "text": "Какая у тебя стихия?",
+        "options": [
+            {"text": "Вода", "meme_index": 0},
+            {"text": "Земля", "meme_index": 1},
+            {"text": "Воздух", "meme_index": 2},
+            {"text": "Огонь", "meme_index": 3},
+            {"text": "Я не верю в это", "meme_index": 4},
+        ]
+    }
+]
 
 user_data = {}
 
-# ================= ХЕНДЛЕРЫ =================
+# ==========================================
+# 4. ХЕНДЛЕРЫ
+# ==========================================
+
 @bot.message_handler(commands=['start'])
 def start(message):
     user_id = message.from_user.id
-    user_data[user_id] = {"q_index": 0, "scores": []}
-    bot.send_message(user_id, "Привет! Давай узнаем, какой ты мем 2026 года. Отвечай честно!")
-    send_question(user_id)
+    user_data[user_id] = {
+        "stage": "level",
+        "q_index": 0, 
+        "group": None,
+        "meme_counts": {} # Словарь для подсчета индексов: {0: 3, 1: 1, ...}
+    }
+    bot.send_message(user_id, "Привет! Давай узнаем, какой ты мем 2026 года. Ответь на пару вопросов для начала.")
+    send_level_question(user_id)
 
-def send_question(user_id):
-    if user_id not in user_data:
-        user_data[user_id] = {"q_index": 0, "scores": []}
+def send_level_question(user_id):
     data = user_data[user_id]
     q_index = data["q_index"]
-
-    if q_index < len(questions):
-        q = questions[q_index]
+    
+    if q_index < len(level_questions):
+        q = level_questions[q_index]
         markup = types.InlineKeyboardMarkup(row_width=1)
         for i, option in enumerate(q["options"]):
-            cb = f"ans_{q_index}_{i}_{option['score']}"
+            cb = f"lvl_{q_index}_{i}"
             markup.add(types.InlineKeyboardButton(text=option["text"], callback_data=cb))
-        bot.send_message(user_id, f"Вопрос {q_index + 1}/{len(questions)}: {q['text']}", reply_markup=markup)
+        bot.send_message(user_id, f"Вопрос {q_index + 1}/12: {q['text']}", reply_markup=markup)
+    else:
+        data["stage"] = "detail"
+        data["q_index"] = 0
+        send_detail_question(user_id)
+
+def send_detail_question(user_id):
+    data = user_data[user_id]
+    q_index = data["q_index"]
+    
+    if q_index < len(detail_questions):
+        q = detail_questions[q_index]
+        markup = types.InlineKeyboardMarkup(row_width=1)
+        for i, option in enumerate(q["options"]):
+            cb = f"det_{q_index}_{i}"
+            markup.add(types.InlineKeyboardButton(text=option["text"], callback_data=cb))
+        bot.send_message(user_id, f"Вопрос {q_index + 3}/12: {q['text']}", reply_markup=markup)
     else:
         show_result(user_id)
 
-@bot.callback_query_handler(func=lambda call: call.data.startswith('ans_'))
-def handle_answer(call):
+@bot.callback_query_handler(func=lambda call: call.data.startswith('lvl_'))
+def handle_level_answer(call):
     user_id = call.from_user.id
-    if user_id not in user_data:
-        user_data[user_id] = {"q_index": 0, "scores": []}
     data = user_data[user_id]
-    parts = call.data.split('_')
-    score = int(parts[-1])
-    data["scores"].append(score)
+    _, q_idx, opt_idx = call.data.split('_')
+    
+    group_key = level_questions[int(q_idx)]["options"][int(opt_idx)]["group"]
+    # Уровень определяется вторым вопросом (он как бы перезаписывает первый)
+    data["group"] = group_key
     data["q_index"] += 1
+    
     bot.answer_callback_query(call.id)
     bot.delete_message(user_id, call.message.message_id)
-    send_question(user_id)
+    send_level_question(user_id)
 
-@bot.callback_query_handler(func=lambda call: call.data == 'restart')
-def restart(call):
+@bot.callback_query_handler(func=lambda call: call.data.startswith('det_'))
+def handle_detail_answer(call):
     user_id = call.from_user.id
+    data = user_data[user_id]
+    _, q_idx, opt_idx = call.data.split('_')
+    
+    meme_index = detail_questions[int(q_idx)]["options"][int(opt_idx)]["meme_index"]
+    
+    if meme_index not in data["meme_counts"]:
+        data["meme_counts"][meme_index] = 0
+    data["meme_counts"][meme_index] += 1
+    
+    data["q_index"] += 1
+    
     bot.answer_callback_query(call.id)
     bot.delete_message(user_id, call.message.message_id)
-    user_data[user_id] = {"q_index": 0, "scores": []}
-    bot.send_message(user_id, "Поехали снова!")
-    send_question(user_id)
+    send_detail_question(user_id)
 
 def show_result(user_id):
     data = user_data[user_id]
-    scores = data["scores"]
-    final_score = max(set(scores), key=scores.count)
-    result = meme_results.get(final_score, meme_results[7])
+    group_key = data["group"]
+    meme_counts = data["meme_counts"]
+    
+    # Находим индекс (от 0 до 4), который набрал больше всего голосов
+    if not meme_counts:
+        best_index = 0 # Страховка
+    else:
+        best_index = max(meme_counts, key=meme_counts.get)
+        
+    # Берем мем с этим индексом из выбранной группы
+    result = meme_groups[group_key]["memes"][best_index]
+
     image_path = result["image"]
     caption = result["caption"]
 
@@ -218,6 +301,15 @@ def show_result(user_id):
     )
 
     del user_data[user_id]
+
+@bot.callback_query_handler(func=lambda call: call.data == 'restart')
+def restart(call):
+    user_id = call.from_user.id
+    bot.answer_callback_query(call.id)
+    bot.delete_message(user_id, call.message.message_id)
+    user_data[user_id] = {"stage": "level", "q_index": 0, "group": None, "meme_counts": {}}
+    bot.send_message(user_id, "Поехали снова!")
+    send_level_question(user_id)
 
 if __name__ == '__main__':
     print("Бот запущен...")
